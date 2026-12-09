@@ -1,0 +1,417 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>محمد أحمد سعيد | صانع محتوى ومونتير</title>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <style>
+        :root {
+            --primary: #2e7d32;       /* أخضر طبيعي */
+            --primary-dark: #1b5e20;
+            --accent: #0288d1;        /* أزرق سماوي */
+            --whatsapp: #25D366;
+            --card-bg: rgba(255, 255, 255, 0.88);
+            --text-main: #1e293b;
+            --text-muted: #475569;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Cairo', sans-serif;
+        }
+
+        body {
+            /* خلفية طبيعية مع تدرج لوني احتياطي في حال عدم وجود إنترنت */
+            background: 
+                linear-gradient(rgba(232, 245, 233, 0.78), rgba(224, 242, 241, 0.85)),
+                url('https://images.unsplash.com/photo-1501854140801-50d01698950b?auto=format&fit=crop&w=1920&q=80') no-repeat center center fixed;
+            background-size: cover;
+            color: var(--text-main);
+            line-height: 1.7;
+            overflow-x: hidden;
+        }
+
+        .container {
+            max-width: 1100px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* القسم الرئيسي */
+        header {
+            padding: 60px 0 40px;
+        }
+
+        .hero-card {
+            background: var(--card-bg);
+            backdrop-filter: blur(12px);
+            border-radius: 28px;
+            padding: 40px;
+            box-shadow: 0 15px 35px rgba(27, 94, 32, 0.12);
+            border: 1px solid rgba(255, 255, 255, 0.9);
+        }
+
+        .hero-grid {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 40px;
+            flex-wrap: wrap;
+        }
+
+        .hero-text {
+            flex: 1;
+            min-width: 300px;
+        }
+
+        .badge {
+            display: inline-block;
+            background: #e8f5e9;
+            color: var(--primary-dark);
+            padding: 6px 16px;
+            border-radius: 50px;
+            font-size: 0.9rem;
+            font-weight: 700;
+            margin-bottom: 15px;
+            border: 1px solid #a5d6a7;
+        }
+
+        .hero-text h1 {
+            font-size: 2.6rem;
+            font-weight: 900;
+            margin-bottom: 8px;
+            color: #143618;
+        }
+
+        .hero-text .subtitle {
+            font-size: 1.15rem;
+            color: var(--primary);
+            font-weight: 700;
+            margin-bottom: 20px;
+        }
+
+        .bio {
+            color: var(--text-muted);
+            font-size: 1.05rem;
+            margin-bottom: 28px;
+            background: rgba(241, 248, 233, 0.9);
+            padding: 20px;
+            border-radius: 16px;
+            border-right: 4px solid var(--primary);
+        }
+
+        /* قسم التواصل والرقم */
+        .contact-box {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            flex-wrap: wrap;
+        }
+
+        .phone-display {
+            background: #ffffff;
+            padding: 12px 20px;
+            border-radius: 12px;
+            font-size: 1.15rem;
+            font-weight: 800;
+            color: #1e293b;
+            letter-spacing: 1px;
+            border: 1px solid #cbd5e1;
+            direction: ltr;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.04);
+        }
+
+        .whatsapp-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            background-color: var(--whatsapp);
+            color: #fff;
+            text-decoration: none;
+            padding: 12px 28px;
+            border-radius: 12px;
+            font-weight: 700;
+            font-size: 1.1rem;
+            transition: all 0.3s ease;
+            box-shadow: 0 8px 20px rgba(37, 211, 102, 0.3);
+        }
+
+        .whatsapp-btn:hover {
+            transform: translateY(-3px);
+            background-color: #20bd5a;
+            box-shadow: 0 12px 25px rgba(37, 211, 102, 0.45);
+        }
+
+        /* صورة البروفايل */
+        .hero-image {
+            flex: 0 0 310px;
+            display: flex;
+            justify-content: center;
+        }
+
+        .profile-frame {
+            width: 295px;
+            height: 360px;
+            border-radius: 24px;
+            padding: 8px;
+            background: linear-gradient(135deg, #43a047, #81c784);
+            box-shadow: 0 15px 30px rgba(27, 94, 32, 0.2);
+        }
+
+        .profile-frame img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            border-radius: 18px;
+            display: block;
+            background-color: #e2e8f0;
+        }
+
+        /* قسم المهارات */
+        .skills-section {
+            padding: 30px 0;
+        }
+
+        .skills-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+            gap: 20px;
+        }
+
+        .skill-card {
+            background: var(--card-bg);
+            backdrop-filter: blur(10px);
+            padding: 25px;
+            border-radius: 20px;
+            text-align: center;
+            border: 1px solid rgba(255, 255, 255, 0.9);
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.05);
+            transition: transform 0.3s ease;
+        }
+
+        .skill-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .skill-card i {
+            font-size: 2.2rem;
+            color: var(--primary);
+            margin-bottom: 12px;
+        }
+
+        /* قسم معرض الأعمال (الفيديوهات) */
+        .portfolio-section {
+            padding: 40px 0 70px;
+        }
+
+        .section-title {
+            text-align: center;
+            margin-bottom: 35px;
+            background: var(--card-bg);
+            backdrop-filter: blur(10px);
+            padding: 20px;
+            border-radius: 20px;
+            max-width: 600px;
+            margin-left: auto;
+            margin-right: auto;
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.04);
+        }
+
+        .section-title h2 {
+            font-size: 2rem;
+            font-weight: 900;
+            color: #143618;
+            margin-bottom: 5px;
+        }
+
+        .section-title p {
+            color: var(--text-muted);
+        }
+
+        .videos-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+            max-width: 850px;
+            margin: 0 auto;
+        }
+
+        .video-card {
+            background: var(--card-bg);
+            backdrop-filter: blur(10px);
+            border-radius: 22px;
+            overflow: hidden;
+            border: 1px solid rgba(255, 255, 255, 0.9);
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.08);
+        }
+
+        .video-wrapper {
+            position: relative;
+            width: 100%;
+            aspect-ratio: 9 / 16;
+            background: #111;
+        }
+
+        .video-wrapper video {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .video-info {
+            padding: 20px;
+        }
+
+        .video-info h3 {
+            font-size: 1.15rem;
+            margin-bottom: 6px;
+            color: #143618;
+        }
+
+        .video-info p {
+            font-size: 0.9rem;
+            color: var(--text-muted);
+        }
+
+        /* الفوتر */
+        footer {
+            text-align: center;
+            padding: 25px 0;
+            background: rgba(255, 255, 255, 0.85);
+            color: var(--text-muted);
+            font-weight: 600;
+            border-top: 1px solid rgba(46, 125, 50, 0.15);
+        }
+
+        @media (max-width: 768px) {
+            .hero-card {
+                padding: 25px;
+            }
+            .hero-grid {
+                flex-direction: column-reverse;
+                text-align: center;
+            }
+            .hero-text h1 {
+                font-size: 2rem;
+            }
+            .bio {
+                border-right: none;
+                border-top: 4px solid var(--primary);
+            }
+            .contact-box {
+                justify-content: center;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="container">
+            <div class="hero-card">
+                <div class="hero-grid">
+                    <div class="hero-text">
+                        <span class="badge"><i class="fas fa-graduation-cap"></i> طالب بالصف الأول الثانوي الأزهري • 15 سنة</span>
+                        <h1>محمد أحمد سعيد محمد</h1>
+                        <p class="subtitle">مونتير محترف وصانع محتوى تقني (Video Editor & Content Creator)</p>
+                        
+                        <div class="bio">
+                            أهلاً بيك في موقعي الشخصي! أنا محمد، شغوف بعالم المونتاج وصناعة الفيديوهات. أمتلك القدرة على تحويل أي فكرة أو لقطات خام إلى فيديو احترافي جذاب يناسب منصات السوشيال ميديا (تيك توك، ريلز، يوتيوب)، مع إضافة المؤثرات البصرية والصوتية، تصحيح الألوان، والكتابة الديناميكية على الفيديو بأعلى جودة.
+                        </div>
+
+                        <div class="contact-box">
+                            <div class="phone-display">
+                                <i class="fas fa-phone-alt" style="color: var(--primary); margin-right: 8px;"></i>01204328223
+                            </div>
+                            <a href="https://wa.me/201204328223?text=السلام%20عليكم%20يا%20محمد،%20حابب%20أتواصل%20معاك%20بخصوص%20شغل%20مونتاج" target="_blank" class="whatsapp-btn">
+                                <i class="fab fa-whatsapp fa-lg"></i>
+                                تواصل معي واتساب
+                            </a>
+                        </div>
+                    </div>
+
+                    <div class="hero-image">
+                        <div class="profile-frame">
+                            <!-- اسم صورتك الأصلي -->
+                            <img src="WhatsApp Image 2026-12-09 at 8.59.10 PM.jpeg" alt="محمد أحمد سعيد محمد">
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <section class="skills-section">
+        <div class="container">
+            <div class="skills-grid">
+                <div class="skill-card">
+                    <i class="fas fa-cut"></i>
+                    <h3>مونتاج احترافي</h3>
+                    <p style="color: var(--text-muted); font-size: 0.9rem;">قص ودمج الفيديوهات بسلاسة وإيقاع سريع يجذب المشاهد.</p>
+                </div>
+                <div class="skill-card">
+                    <i class="fas fa-magic"></i>
+                    <h3>مؤثرات وانتقالات</h3>
+                    <p style="color: var(--text-muted); font-size: 0.9rem;">إضافة انتقالات عصرية ومؤثرات بصرية وصوتية مميزة.</p>
+                </div>
+                <div class="skill-card">
+                    <i class="fas fa-closed-captioning"></i>
+                    <h3>كتابة نصوص جذابة</h3>
+                    <p style="color: var(--text-muted); font-size: 0.9rem;">إضافة ترجمة ونصوص متحركة تزيد من تفاعل الفيديو.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="portfolio-section" id="works">
+        <div class="container">
+            <div class="section-title">
+                <h2>من أعمالي في المونتاج</h2>
+                <p>نماذج من الفيديوهات التي قمت بتصويرها ومونتاجها</p>
+            </div>
+
+            <div class="videos-grid">
+                <!-- الفيديو الأول باسمه الأصلي -->
+                <div class="video-card">
+                    <div class="video-wrapper">
+                        <video controls preload="metadata">
+                            <source src="WhatsApp Video 2026-12-09 at 9.03.12 PM.mp4" type="video/mp4">
+                            متصفحك لا يدعم تشغيل الفيديو.
+                        </video>
+                    </div>
+                    <div class="video-info">
+                        <h3>حل مشكلة استهلاك جوجل كروم للرامات</h3>
+                        <p>مونتاج فيديو تقني سريع (Reels/TikTok) مع مؤثرات بصرية ونصوص توضيحية.</p>
+                    </div>
+                </div>
+
+                <!-- الفيديو الثاني باسمه الأصلي -->
+                <div class="video-card">
+                    <div class="video-wrapper">
+                        <video controls preload="metadata">
+                            <source src="WhatsApp Video 2026-12-09 at 9.02.49 PM.mp4" type="video/mp4">
+                            متصفحك لا يدعم تشغيل الفيديو.
+                        </video>
+                    </div>
+                    <div class="video-info">
+                        <h3>انطلاقة المحتوى التقني</h3>
+                        <p>مونتاج فيديو تعريفي مع ضبط الإضاءة، الصوت، وإضافة النصوص التلقائية.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <div class="container">
+            <p>جميع الحقوق محفوظة &copy; 2026 - محمد أحمد سعيد محمد</p>
+        </div>
+    </footer>
+
+</body>
+</html>
